@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: tastebite
-          image: IMAGE_PLACEHOLDER
+          image: asia-south1-docker.pkg.dev/tribal-artifact-491412-m4/tastebite/tastebite:latest
           ports:
             - containerPort: 8000
           env:
