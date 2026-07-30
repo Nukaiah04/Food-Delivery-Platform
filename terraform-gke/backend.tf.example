@@ -1,0 +1,6 @@
+terraform {
+  backend "gcs" {
+    # Initialize with: terraform init -backend-config="bucket=YOUR_BUCKET_NAME"
+    prefix = "tastebite/gke/terraform/state"
+  }
+}
