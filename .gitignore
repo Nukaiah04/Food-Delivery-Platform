@@ -1,0 +1,21 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Sensitive files
+*.tfvars
+!.tfvars.example
+
+# Node.js
+node_modules/
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
