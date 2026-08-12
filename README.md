@@ -1,30 +1,112 @@
-# TasteBite Food Delivery
+# 🍕 TasteBite - Food Delivery Platform
 
-A full-stack food delivery starter with a separate login/register page, menu catalogue, categories, prices, cart, checkout, and authenticated order API.
+A full-stack web application for online food ordering, featuring user authentication, menu catalog browsing, cart management, checkout, and order tracking APIs.
 
-## Run locally
+---
 
-```powershell
+## 🌐 Live Demo
+- **Deployed App:** [http://35.244.52.86:8000/](http://35.244.52.86:8000/)
+
+---
+
+## 🛠️ Features
+- **User Authentication:** Sign up, log in, and secure session management.
+- **Menu & Catalog:** Dynamic categories, item details, and pricing.
+- **Order Management:** Add to cart, checkout flow, and authenticated order endpoints.
+- **Cloud Native Infrastructure:** Containerized with Docker and deployed to Google Kubernetes Engine (GKE).
+
+---
+
+## 🚀 Quick Start (Local Development)
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v16 or higher)
+- [npm](https://www.npmjs.com/)
+
+### Running Locally
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/Nukaiah04/Food-Delivery-Platform.git](https://github.com/Nukaiah04/Food-Delivery-Platform.git)
+   cd Food-Delivery-Platform
+Install dependencies:
+
+Bash
+npm install
+Start the application:
+
+Bash
 npm start
-```
+Open http://localhost:8000 in your browser.
 
-Open http://localhost:8000. Demo sign-in: `demo@tastebite.in` / `welcome123`.
+Demo Credentials:
 
-## Deploy to Google Cloud Run
+Email: demo@tastebite.in
 
-1. Create/select a Google Cloud project and install the [gcloud CLI](https://cloud.google.com/sdk/docs/install).
-2. From this folder, authenticate and set your project:
+Password: welcome123
 
-```powershell
+☁️ Deployment on Google Kubernetes Engine (GKE)
+This project includes Kubernetes manifests and Terraform configurations to deploy to GKE Autopilot or Standard GKE clusters.
+
+Prerequisites
+Google Cloud SDK (gcloud CLI)
+
+kubectl
+
+Docker
+
+Step 1: Set Up GCP & Build Image
+Authenticate with Google Cloud:
+
+Bash
 gcloud auth login
 gcloud config set project YOUR_PROJECT_ID
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
-```
+Enable Required Cloud APIs:
 
-3. Deploy directly from source (Cloud Build uses the included `Dockerfile`):
+Bash
+gcloud services enable container.googleapis.com artifactregistry.googleapis.com cloudbuild.googleapis.com
+Build & Push Docker Image via Cloud Build:
 
-```powershell
-gcloud run deploy tastebite --source . --region asia-south1 --allow-unauthenticated --set-env-vars APP_SECRET=REPLACE_WITH_A_LONG_RANDOM_SECRET
-```
+Bash
+gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/tastebite:v1 .
+Step 2: Provision Infrastructure with Terraform (Optional)
+If you are using the included Infrastructure as Code (IaC) setup in terraform-gke/:
 
-Cloud Run prints the public URL after deployment. For a real production system, move users and orders to Cloud SQL/Firestore, store secrets in Secret Manager, and use Google Identity Platform or a robust password-hashing library.
+Bash
+cd terraform-gke
+terraform init
+terraform plan
+terraform apply
+Step 3: Deploy to GKE
+Connect kubectl to your GKE cluster:
+
+Bash
+gcloud container clusters get-credentials YOUR_CLUSTER_NAME --region YOUR_REGION
+Apply Kubernetes Manifests:
+
+Bash
+kubectl apply -f k8s/
+Verify Deployment & External IP:
+
+Bash
+kubectl get pods
+kubectl get services
+The live deployment is accessible at: http://35.244.52.86:8000/
+
+📂 Repository Structure
+Plaintext
+├── docs/                 # Documentation & Architecture diagrams
+├── k8s/                  # Kubernetes manifests (Deployment, Service, Ingress)
+├── ops/                  # Operations & CI/CD scripts
+├── terraform-gke/        # Terraform IaC for GKE provisioning
+├── Dockerfile            # Container configuration
+├── cloudbuild.gke.yaml   # Google Cloud Build pipeline definition
+├── server.js             # Application entry point
+└── package.json          # Node.js dependencies
+🛡️ License
+Distributed under the MIT License. See LICENSE for more information.
+
+
+***
+
+### Next Step in GitHub:
+Select all the current text in your editor
