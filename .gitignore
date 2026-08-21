@@ -4,6 +4,7 @@
 *.tfstate.*
 *.tfplan
 
+
 # Sensitive files
 *.tfvars
 !.tfvars.example
